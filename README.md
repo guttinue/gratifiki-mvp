@@ -1,10 +1,21 @@
-# Gratifiki MVP local
+# Gratifiki MVP
 
-Este repositório contém o MVP acadêmico sintético React/Vite/TypeScript + Supabase-first. Sete jornadas autenticadas usam um indicador `DEMO-01`; não é a gratificação institucional integral, não usa dados/serviços SESAU e não declara aceite institucional. A baseline histórica de dois papéis continua identificada como legado.
+MVP acadêmico (Projetos 6 · CESAR School · cliente SESAU Recife) em React/Vite/TypeScript + Supabase. Organiza o ciclo mensal da gratificação por desempenho com sete papéis, conta explicada e trilha de auditoria. Todos os dados, regras e pessoas são fictícios; não há homologação nem efeito institucional da SESAU.
+
+## Acesso rápido (SR2 · 05/12/2026)
+
+- **Sistema publicado (AWS):** https://d17hrj3i2wb5p.cloudfront.net — entrada com contas fictícias dos kits de avaliação, fornecidas pela equipe (não ficam neste repositório).
+- **Guia de teste (6 atividades):** https://docs.google.com/document/d/1uY8oCLAZkJnFH4nGJHm4bCzCIcPma8nvUnRfRIH03FY
+- **Site institucional (processo e entregas):** https://gratifiki-institucional.vercel.app/
+- **Apresentação do SR2:** https://gratifiki-institucional.vercel.app/entregas/sr2/apresentacao-sr2.html
+- **Infraestrutura:** CloudFormation, Supabase em EC2 (Docker Compose), CloudFront + S3 e entrega contínua por GitHub Actions (`academic-ci.yml` → `deploy-aws.yml`). Arquivos em `deploy/aws/`.
+- **Testes:** a suíte do CI reúne 865 testes de unidade, 1.058 pgTAP e 71 E2E.
+
+Para rodar na sua máquina, siga [Rodar o MVP (telas V4)](#rodar-o-mvp-telas-v4).
 
 ## Estado do projeto — telas V4 na main (17/11/2026)
 
-As telas seguem o Protótipo V4 desde 17/11/2026 (PR #2). O modelo 3 (V3) está implementado de ponta a ponta, com dados sintéticos e regra fictícia **DEMO-v1**. Não há implantação remota, homologação SESAU nem efeito institucional.
+As telas seguem o Protótipo V4 desde 17/11/2026 (PR #2). O modelo 3 (V3) está implementado de ponta a ponta, com dados sintéticos e regra fictícia **DEMO-v1**. Desde 22/11 o sistema também roda na AWS (PR #4); não há homologação SESAU nem efeito institucional.
 
 - **Quatro indicadores DEMO** (`DEMO-V1-01` a `DEMO-V1-04`, pesos 30/25/25/20) formam o conjunto de regras DEMO-v1, tratado como `zero` quando falta valor. Quatro unidades (Alfa e Beta no Distrito Norte; Gama e Delta no Distrito Sul) e dois meses (`ACADEMIC-V3-2026-09`, fechado e publicado; `ACADEMIC-V3-2026-10`, aberto) vêm do bootstrap.
 - **Modelo 3, fluxo:** a área técnica preenche e envia a unidade em lote (tudo ou nada), com prévia de pontos; o revisor aceita ou devolve um item por vez; a CAM decide indisponibilidade e não aplicação, consolida, fecha e publica com referência `DEMO-DECISAO-…`/`DEMO-PUBLICACAO-…`; o gestor vê nota, comparação com o mês anterior e “Como foi calculado?”; a liderança vê médias por distrito; o CSV (contrato 2) traz `valor`, `meta`, `peso`, `peso_efetivo` e `pontos`.
@@ -24,7 +35,7 @@ As 16 tarefas de implementação tiveram aceite individual; a revisão integrada
 
 O evento de exportação é persistido, mas sua consulta na auditoria ainda tem uma melhoria menor pendente. Os resultados históricos de 23/10 (444 testes unitários, 727 verificações SQL e 54 E2E) são anteriores às correções acima, não provas de resolução. O código é um MVP acadêmico local, sem implantação remota ou homologação SESAU. Sete perfis não significam cinco indicadores oficiais: o ciclo implementado usa somente `DEMO-01` sintético. ML continua assistivo/offline, sem modelo validado e fora do cálculo.
 
-Este repositório privado preserva a versão em desenvolvimento; não contém credenciais locais, banco, dumps ou dados institucionais. A publicação do código não inicia os serviços locais nem autoriza implantar o sistema. O ambiente manual existente permanece desligado, com dados preservados. GitHub Actions está inicialmente desativado no repositório; o workflow foi preparado, mas sua execução hospedada não é evidência já obtida.
+Este repositório preserva o código do MVP; não contém credenciais locais, banco, dumps ou dados institucionais. A publicação do código não inicia os serviços locais nem autoriza implantar o sistema. O ambiente manual existente permanece desligado, com dados preservados. O GitHub Actions roda a verificação a cada push na `main` e, se passar, implanta na AWS.
 
 ## Requisitos
 
